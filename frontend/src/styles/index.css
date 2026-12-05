@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --forest: #14401d; --saffron: #f58220; --mb-tile: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cg transform='translate(75 75)'%3E%3Ccircle r='5' fill='black'/%3E%3Cpath d='M0-8C-10-22-10-34 0-44C10-34 10-22 0-8Z'/%3E%3Cpath d='M0 8C-10 22-10 34 0 44C10 34 10 22 0 8Z'/%3E%3Cpath d='M-8 0C-22-10-34-10-44 0C-34 10-22 10-8 0Z'/%3E%3Cpath d='M8 0C22-10 34-10 44 0C34 10 22 10 8 0Z'/%3E%3Ccircle r='16'/%3E%3Ccircle r='22' stroke-dasharray='1 5'/%3E%3C/g%3E%3Cg transform='translate(0 0)'%3E%3Cpath d='M4 16c10-9 22-9 32 0-10 9-22 9-32 0Z'/%3E%3Cpath d='M36 16l8-7v14Z' fill='black'/%3E%3Ccircle cx='14' cy='15' r='1.8' fill='black'/%3E%3C/g%3E%3Cg transform='translate(150 150) rotate(180)'%3E%3Cpath d='M4 16c10-9 22-9 32 0-10 9-22 9-32 0Z'/%3E%3Cpath d='M36 16l8-7v14Z' fill='black'/%3E%3Ccircle cx='14' cy='15' r='1.8' fill='black'/%3E%3C/g%3E%3Cpath d='M118 6c8 4 14 12 14 22-9-2-14-10-14-22Z'/%3E%3Cpath d='M6 118c8 4 14 12 14 22-9-2-14-10-14-22Z'/%3E%3Ccircle cx='140' cy='20' r='2' fill='black'/%3E%3Ccircle cx='10' cy='140' r='2' fill='black'/%3E%3C/svg%3E"); }
+html, body, #root { height: 100%; }
+body { @apply bg-paper font-sans text-ink antialiased; transition: background-color .25s ease, color .25s ease; }
+::selection { background: rgb(var(--f-500) / .35); }
+select option { background: rgb(var(--surface)); color: rgb(var(--ink)); }
+
+/* Madhubani-inspired border: repeating fish / lotus-petal motif drawn as an SVG tile */
+.madhubani {
+  height: 18px;
+  background-color: #fff7e8;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'><path d='M2 9c4-6 10-6 14 0-4 6-10 6-14 0z' fill='%23f58220'/><circle cx='11' cy='9' r='1.6' fill='%23fff'/><path d='M16 9l4-4v8z' fill='%23f58220'/><path d='M22 9c3-5 7-5 10 0-3 5-7 5-10 0z' fill='%23256b31'/><circle cx='28' cy='9' r='1.2' fill='%23fff'/><path d='M0 1h36M0 17h36' stroke='%2314401d' stroke-width='1.2'/></svg>");
+  background-size: 36px 18px;
+}
+.tricolor-bar { height: 4px; background: linear-gradient(90deg, #f58220 0 33.3%, #fff 33.3% 66.6%, #138808 66.6%); }
+
+@layer components {
+.card { @apply rounded-2xl border border-line bg-surface/90 shadow-sm backdrop-blur-[2px]; }
+.card-title { @apply font-display text-[15px] font-bold text-brand; }
+.btn { @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-500; }
+.btn-primary { @apply btn bg-forest-700 text-white hover:brightness-110; }
+.btn-ghost { @apply btn border border-forest-200 bg-surface text-brand hover:bg-forest-50; }
+.field { @apply rounded-lg border border-forest-200 bg-surface px-3 py-2 text-sm text-ink focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-200; }
+}
+
+.leaflet-container { font-family: inherit; background: rgb(var(--f-100)); }
+.dark .streets-tiles { filter: brightness(.62) contrast(1.05) saturate(.8); }
+.dark .leaflet-control-zoom a { background: rgb(var(--surface)); color: rgb(var(--ink)); border-color: rgb(var(--line)); }
+.dark .leaflet-control-attribution { background: rgb(var(--surface) / .8); color: rgb(var(--muted)); }
+.dark .leaflet-control-attribution a { color: rgb(var(--brand-soft)); }
+.leaflet-container .leaflet-tooltip { @apply rounded-md border-0 text-xs font-semibold shadow; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: rise .25s ease-out; }
+
+.leaflet-tooltip-center:before, .leaflet-tooltip-top:before { display: none; }
+
+/* Madhubani background wash: the motif is a mask, so it is painted in the current accent colour. */
+.madhubani-wash {
+  background-color: rgb(var(--f-600));
+  opacity: .07;
+  -webkit-mask-image: var(--mb-tile); mask-image: var(--mb-tile);
+  -webkit-mask-size: 150px 150px; mask-size: 150px 150px;
+}
+.dark .madhubani-wash { opacity: .10; }
+[data-art='off'] .bihar-backdrop { display: none; }
+.dark .madhubani { background-color: #2a2118; }
+.dark .madhubani { filter: saturate(.85) brightness(.9); }
+input[type='date'] { color-scheme: light; }
+.dark input[type='date'] { color-scheme: dark; }
+.swatch { transition: transform .15s ease, box-shadow .15s ease; }
+.swatch:hover { transform: translateY(-2px); }
+
+@media print { aside, header, footer, .no-print, .bihar-backdrop { display: none !important; } main { padding: 0 !important; } }
+
+

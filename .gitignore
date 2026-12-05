@@ -1,0 +1,47 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.json.key
+data/cache.sqlite3
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Private credentials
+*service-account*.json
+*service_account*.json
+credentials.json
+secrets/
+
+# Local database and cache
+*.sqlite3
+*.db
+
+# IDE and system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+.env.local
+.env.production

@@ -1,0 +1,257 @@
+// Crop Doctor: offline knowledge base for the symptom checker (works with zero internet).
+// General, widely published field guidance for common Bihar crops. It NEVER lists chemical names, brands or doses:
+// those must come from the Krishi Vigyan Kendra (KVK) / block agriculture officer. Always field-check before acting.
+
+export const CROPS = [
+  { id: 'paddy', label: 'Paddy (rice)', icon: '🌾' },
+  { id: 'wheat', label: 'Wheat', icon: '🌾' },
+  { id: 'maize', label: 'Maize', icon: '🌽' },
+  { id: 'mustard', label: 'Mustard', icon: '🌼' },
+  { id: 'potato', label: 'Potato', icon: '🥔' },
+  { id: 'lentil', label: 'Lentil (masoor)', icon: '🫘' },
+  { id: 'sugarcane', label: 'Sugarcane', icon: '🎋' },
+  { id: 'brinjal', label: 'Brinjal', icon: '🍆' },
+  { id: 'tomato', label: 'Tomato / chilli', icon: '🍅' },
+  { id: 'other', label: 'Other crop', icon: '🌱' },
+]
+
+export const PARTS = [
+  { id: 'leaf', label: 'Leaves' },
+  { id: 'stem', label: 'Stem or plant base' },
+  { id: 'ear', label: 'Ear, panicle or pods' },
+  { id: 'fruit', label: 'Fruit or tuber' },
+  { id: 'whole', label: 'Whole plant or field' },
+  { id: 'when', label: 'Weather and field conditions' },
+]
+
+// Every symptom is a plain-language sentence a farmer can recognise in the field.
+export const SYMPTOMS = [
+  // leaves
+  { id: 'l_spindle', part: 'leaf', text: 'Spindle or diamond-shaped spots with a grey centre and brown edge' },
+  { id: 'l_stripes_tip', part: 'leaf', text: 'Yellow-white stripes from leaf tips or edges, drying to straw colour' },
+  { id: 'l_brown_oval', part: 'leaf', text: 'Small oval brown spots, often with a yellow ring around them' },
+  { id: 'l_rust_brown', part: 'leaf', text: 'Orange-brown powdery dots scattered over the leaf' },
+  { id: 'l_rust_yellow', part: 'leaf', text: 'Yellow powdery stripes running in lines along the leaf' },
+  { id: 'l_ragged', part: 'leaf', text: 'Ragged holes or chewed young leaves' },
+  { id: 'l_frass', part: 'leaf', text: 'Sawdust-like droppings inside the central whorl of the plant' },
+  { id: 'l_folded', part: 'leaf', text: 'Leaves folded or rolled, with white scraped streaks inside' },
+  { id: 'l_cigar', part: 'leaf', text: 'Long grey-green, cigar-shaped patches on leaves' },
+  { id: 'l_target', part: 'leaf', text: 'Dark spots with ring-like (target board) pattern' },
+  { id: 'l_water_dark', part: 'leaf', text: 'Dark, water-soaked patches that spread fast, with white fuzz underneath' },
+  { id: 'l_white_blister', part: 'leaf', text: 'White blister-like spots on the underside of leaves' },
+  { id: 'l_pale_all', part: 'leaf', text: 'Whole leaves turn evenly pale yellow-green, older leaves first' },
+  { id: 'l_rusty_patches', part: 'leaf', text: 'Rusty brown spots on older leaves, young plants look weak' },
+  { id: 'l_curl_up', part: 'leaf', text: 'Leaves curl upward, small and crinkled, plant stays short' },
+  { id: 'l_whitefly', part: 'leaf', text: 'Tiny white flies fly up when the plant is shaken' },
+  { id: 'l_sticky', part: 'leaf', text: 'Clusters of tiny insects with sticky juice or black sooty coating' },
+  { id: 'l_scorch_circles', part: 'leaf', text: 'Round patches that dry up and turn brown as if burnt' },
+  { id: 'l_top_dry', part: 'leaf', text: 'Upper leaves dry from the tip and the crown withers' },
+  // stem / base
+  { id: 's_deadheart', part: 'stem', text: 'Central shoot of a young plant dries and pulls out easily' },
+  { id: 's_sheath_patch', part: 'stem', text: 'Greenish-grey oval patches on the stem sheath near the water line, spreading upward' },
+  { id: 's_hoppers', part: 'stem', text: 'Small brown insects at the base of the plants' },
+  { id: 's_termite', part: 'stem', text: 'Plants wilt suddenly, roots eaten, soil-covered tunnels at the base' },
+  { id: 's_cane_red', part: 'stem', text: 'Split cane shows red tissue with white cross-bands and a sour smell' },
+  { id: 's_shoot_droop', part: 'stem', text: 'Tender shoot droops and wilts, with a small hole in it' },
+  // ear / pods
+  { id: 'p_neck', part: 'ear', text: 'Neck of the panicle turns dark and breaks; grains are chaffy' },
+  { id: 'p_whitehead', part: 'ear', text: 'Panicle is white and empty and pulls out easily' },
+  { id: 'p_black_ear', part: 'ear', text: 'Ear is replaced by black powder' },
+  { id: 'p_aphid', part: 'ear', text: 'Clusters of small insects on ears, flower shoots or pods' },
+  { id: 'p_pod_spots', part: 'ear', text: 'Dark ring-like spots on pods' },
+  // fruit / tuber
+  { id: 'f_bore', part: 'fruit', text: 'Fruit has a small hole with droppings inside' },
+  { id: 'f_tuber_rot', part: 'fruit', text: 'Dark, sunken patches on tubers with reddish-brown rot inside' },
+  // whole plant / field
+  { id: 'w_stunt_patches', part: 'whole', text: 'Plants stunted in patches 2 to 5 weeks after transplanting' },
+  { id: 'w_patch_wilt', part: 'whole', text: 'Plants droop, yellow and dry in patches; cut root shows brown streaks' },
+  { id: 'w_wet_yellow', part: 'whole', text: 'Yellowing in low, waterlogged parts of the field' },
+  // conditions
+  { id: 'x_after_flood', part: 'when', text: 'Started after flood, heavy rain or storm' },
+  { id: 'x_humid', part: 'when', text: 'Cloudy, humid weather for several days' },
+  { id: 'x_foggy', part: 'when', text: 'Cool, foggy mornings (winter)' },
+  { id: 'x_dry', part: 'when', text: 'Dry spell or light, sandy soil' },
+  { id: 'x_dense_n', part: 'when', text: 'Crop is very dense or a lot of urea was applied' },
+  { id: 'x_poor_soil', part: 'when', text: 'Weak soil, little fertiliser or manure used' },
+]
+
+const A = ['Walk through the field in a zigzag and check 10 plants to see how widespread it is.']
+
+// urgency: now | week | watch.  kind: disease | pest | nutrient | stress.  crops may include 'all'.
+export const PROBLEMS = [
+  {
+    id: 'paddy-blast', crops: ['paddy'], name: 'Rice blast', kind: 'disease', urgency: 'now',
+    signs: ['l_spindle', 'p_neck', 'x_humid', 'x_dense_n'],
+    why: 'A fungus that spreads in cloudy, humid weather, especially when too much nitrogen is applied.',
+    actions: [...A, 'Stop adding extra urea until the spread is clear.', 'Keep the field drained of standing stagnant water and remove weeds along the bunds.', 'Ask your KVK which fungicide is allowed and when to apply it; do not spray without advice.'],
+    avoid: ['Do not apply more nitrogen fertiliser now.'],
+  },
+  {
+    id: 'paddy-blb', crops: ['paddy'], name: 'Bacterial leaf blight', kind: 'disease', urgency: 'now',
+    signs: ['l_stripes_tip', 'x_after_flood', 'x_dense_n'],
+    why: 'A bacterial disease that enters through leaf wounds and spreads in flood water, wind and rain.',
+    actions: [...A, 'Drain the field if water is standing; do not let water flow from affected plots into healthy plots.', 'Use balanced fertiliser including potash and avoid extra urea.', 'Next season use clean seed and a resistant variety. Ask your KVK for suitable varieties.'],
+    avoid: ['Do not clip or trim seedling tips before transplanting.'],
+  },
+  {
+    id: 'paddy-brown-spot', crops: ['paddy'], name: 'Brown spot', kind: 'disease', urgency: 'week',
+    signs: ['l_brown_oval', 'x_poor_soil'],
+    why: 'A fungus that is common where the soil is weak or the crop is short of nutrients.',
+    actions: [...A, 'Apply balanced nutrients as advised by your soil health card or KVK.', 'Use healthy, treated seed next season.', 'Ask your KVK if any treatment is needed for your stage of crop.'],
+    avoid: [],
+  },
+  {
+    id: 'paddy-sheath-blight', crops: ['paddy'], name: 'Sheath blight', kind: 'disease', urgency: 'week',
+    signs: ['s_sheath_patch', 'x_dense_n', 'x_humid'],
+    why: 'A fungus that lives near the water line and climbs up in dense, heavily fertilised crops in humid weather.',
+    actions: [...A, 'Reduce extra nitrogen and remove weeds that keep the crop damp.', 'Let the field drain and dry a little between irrigations if the stage allows.', 'Ask your KVK about control options if the patches reach the upper leaves.'],
+    avoid: ['Do not plant too densely in the next season.'],
+  },
+  {
+    id: 'paddy-stem-borer', crops: ['paddy'], name: 'Yellow stem borer', kind: 'pest', urgency: 'now',
+    signs: ['s_deadheart', 'p_whitehead'],
+    why: 'Caterpillars bore inside the stem. Young plants show deadhearts and flowering plants show white, empty panicles.',
+    actions: [...A, 'Look for egg masses (buff-coloured patches) on leaf tips and crush them by hand.', 'Remove and destroy plants showing deadhearts if only a few are affected.', 'Ask your KVK about pheromone traps and safe control when more than a few plants are hit.'],
+    avoid: ['Do not spray at random: it kills helpful insects.'],
+  },
+  {
+    id: 'paddy-bph', crops: ['paddy'], name: 'Brown planthopper (hopper burn)', kind: 'pest', urgency: 'now',
+    signs: ['l_scorch_circles', 's_hoppers', 'x_dense_n'],
+    why: 'Small insects suck sap at the base of plants. They multiply fast in dense, heavily fertilised crops and cause circular dry patches.',
+    actions: [...A, 'Part the plants and look at the base: many brown insects means a serious attack.', 'Drain the field and open paths through the crop so air reaches the base.', 'Stop extra urea and contact your KVK or block agriculture officer the same day for advice.'],
+    avoid: ['Do not use random sprays: some make hopper numbers rise by killing their natural enemies.'],
+  },
+  {
+    id: 'paddy-leaf-folder', crops: ['paddy'], name: 'Rice leaf folder', kind: 'pest', urgency: 'week',
+    signs: ['l_folded', 'x_dense_n'],
+    why: 'Caterpillars fold the leaf and scrape the green part, leaving white streaks.',
+    actions: [...A, 'Open a few folded leaves: a green caterpillar inside confirms it.', 'Light damage on a few leaves is usually tolerated by the crop.', 'If many upper leaves are damaged, ask your KVK before using any spray.'],
+    avoid: ['Do not apply extra nitrogen: it attracts more attack.'],
+  },
+  {
+    id: 'paddy-zinc', crops: ['paddy'], name: 'Zinc shortage (khaira)', kind: 'nutrient', urgency: 'week',
+    signs: ['l_rusty_patches', 'w_stunt_patches', 'x_poor_soil'],
+    why: 'Rice in many Bihar soils is short of zinc. Rusty spots and stunted patches appear a few weeks after transplanting.',
+    actions: [...A, 'Ask your KVK or a soil testing lab to confirm zinc shortage.', 'A zinc fertiliser is the usual fix; get the right type and amount from your KVK.', 'Next season apply zinc before transplanting as per soil test advice.'],
+    avoid: ['Do not keep adding urea alone: it will not fix zinc shortage.'],
+  },
+  {
+    id: 'wheat-yellow-rust', crops: ['wheat'], name: 'Yellow (stripe) rust', kind: 'disease', urgency: 'now',
+    signs: ['l_rust_yellow', 'x_foggy', 'x_humid'],
+    why: 'A fungus that spreads on the wind in cool, foggy, damp weather and can spread across many fields in a few days.',
+    actions: [...A, 'Rub a leaf: yellow powder on your fingers confirms rust.', 'Report it to your block agriculture office or KVK today, because it spreads between farms.', 'Ask them which fungicide is recommended and the right timing.'],
+    avoid: ['Do not wait: spread is fast in foggy weather.'],
+  },
+  {
+    id: 'wheat-brown-rust', crops: ['wheat'], name: 'Brown (leaf) rust', kind: 'disease', urgency: 'week',
+    signs: ['l_rust_brown', 'x_humid', 'x_foggy'],
+    why: 'A fungus that makes orange-brown pustules on leaves, mostly in mild, damp weather late in the season.',
+    actions: [...A, 'Check how many upper leaves are affected.', 'If it reaches the flag leaf before grain filling, ask your KVK about control.', 'Choose resistant varieties next season.'],
+    avoid: [],
+  },
+  {
+    id: 'wheat-loose-smut', crops: ['wheat'], name: 'Loose smut', kind: 'disease', urgency: 'watch',
+    signs: ['p_black_ear'],
+    why: 'A seed-borne fungus: the ear turns into black powder that spreads at flowering.',
+    actions: ['Cover the smutted ear with a polythene bag, cut it and bury or burn it before the powder spreads.', 'Do not save seed from this field for sowing.', 'Next season use certified or properly treated seed. Ask your KVK about seed treatment.'],
+    avoid: ['Do not keep grain from this field as seed.'],
+  },
+  {
+    id: 'aphids', crops: ['wheat', 'mustard', 'lentil', 'potato', 'tomato', 'brinjal', 'other'], name: 'Aphids', kind: 'pest', urgency: 'week',
+    signs: ['l_sticky', 'p_aphid', 'x_foggy'],
+    why: 'Tiny sap-sucking insects gather on shoots, flower heads and pods. They leave sticky juice and sooty mould.',
+    actions: [...A, 'Check the tender tips: many insects on over 1 in 5 plants means action is needed.', 'Ladybird beetles and other natural enemies often control light attacks, so wait if they are present.', 'If the attack is heavy, ask your KVK for a safe option (neem-based products are often suggested first).'],
+    avoid: ['Do not spray strong chemicals during flowering: bees need to visit.'],
+  },
+  {
+    id: 'termite', crops: ['wheat', 'maize', 'sugarcane', 'other'], name: 'Termite damage', kind: 'pest', urgency: 'week',
+    signs: ['s_termite', 'x_dry'],
+    why: 'Termites eat roots and the base of plants, especially in dry, light soil.',
+    actions: [...A, 'Dig near a wilted plant and look for termites or soil-covered tunnels.', 'Irrigate on time and use well-rotted manure only, since raw manure attracts termites.', 'Ask your KVK about treatment for your soil.'],
+    avoid: ['Do not apply raw, undecomposed farmyard manure.'],
+  },
+  {
+    id: 'maize-faw', crops: ['maize'], name: 'Fall armyworm', kind: 'pest', urgency: 'now',
+    signs: ['l_ragged', 'l_frass'],
+    why: 'A caterpillar that hides in the whorl of young maize and eats the growing leaves. It can destroy a crop quickly.',
+    actions: [...A, 'Look inside the whorl for droppings and caterpillars; early morning is best.', 'Crush egg masses and small caterpillars by hand if the field is small.', 'Report to your KVK or block agriculture officer early. Control works best when caterpillars are small.'],
+    avoid: ['Do not wait until the cob stage: control is much harder later.'],
+  },
+  {
+    id: 'maize-blight', crops: ['maize'], name: 'Turcicum leaf blight', kind: 'disease', urgency: 'week',
+    signs: ['l_cigar', 'x_humid'],
+    why: 'A fungus that makes long, cigar-shaped patches on leaves in humid, mild weather.',
+    actions: [...A, 'Remove weeds and keep the field drained so leaves dry quickly.', 'If patches reach the ear leaves before tasselling, ask your KVK about control.', 'Choose tolerant hybrids next season.'],
+    avoid: [],
+  },
+  {
+    id: 'mustard-alternaria', crops: ['mustard'], name: 'Alternaria blight', kind: 'disease', urgency: 'week',
+    signs: ['l_target', 'p_pod_spots', 'x_humid'],
+    why: 'A fungus that makes dark, ring-patterned spots on leaves and pods in cloudy, damp weather.',
+    actions: [...A, 'Remove badly spotted lower leaves and weeds around the plants.', 'Avoid irrigating in the evening so leaves dry overnight.', 'Ask your KVK about control if pods are being affected.'],
+    avoid: [],
+  },
+  {
+    id: 'mustard-white-rust', crops: ['mustard'], name: 'White rust', kind: 'disease', urgency: 'week',
+    signs: ['l_white_blister', 'x_foggy'],
+    why: 'A fungus-like disease that makes white blisters under leaves in cool, damp weather.',
+    actions: [...A, 'Remove and destroy affected plants if only a few are hit.', 'Avoid dense sowing and keep the field weed-free.', 'Ask your KVK about control if it spreads to flower heads.'],
+    avoid: [],
+  },
+  {
+    id: 'potato-late-blight', crops: ['potato', 'tomato'], name: 'Late blight', kind: 'disease', urgency: 'now',
+    signs: ['l_water_dark', 'f_tuber_rot', 'x_foggy', 'x_humid'],
+    why: 'A fast fungus-like disease. In cool, foggy, damp weather a whole field can collapse in a few days.',
+    actions: [...A, 'Contact your KVK or block agriculture officer the same day: timing of protection decides the outcome.', 'Remove and bury badly affected plants away from the field.', 'If you are near harvest, dig early and keep tubers dry and cool.'],
+    avoid: ['Do not irrigate in the evening or let water stand in the field.', 'Do not store tubers from badly affected plants with healthy ones.'],
+  },
+  {
+    id: 'early-blight', crops: ['potato', 'tomato'], name: 'Early blight', kind: 'disease', urgency: 'week',
+    signs: ['l_target', 'x_poor_soil', 'x_humid'],
+    why: 'A fungus that makes ring-patterned spots, first on older leaves. It is worse when plants are short of nutrients.',
+    actions: [...A, 'Remove the oldest badly spotted leaves.', 'Give balanced nutrients as per your soil test.', 'Ask your KVK if control is needed at this crop stage.'],
+    avoid: [],
+  },
+  {
+    id: 'sugarcane-red-rot', crops: ['sugarcane'], name: 'Red rot', kind: 'disease', urgency: 'now',
+    signs: ['s_cane_red', 'l_top_dry'],
+    why: 'A serious fungal disease. Split canes show red colour with white cross-bands and a sour smell.',
+    actions: ['Split a few canes lengthwise from plants with dry tops to confirm.', 'Dig out and destroy affected clumps and avoid taking seed cane from this field.', 'Do not let water run from the affected plot to others, and contact your sugar mill cane officer or KVK today.', 'Plant resistant varieties and healthy setts next season.'],
+    avoid: ['Do not use cane from this field as seed.'],
+  },
+  {
+    id: 'brinjal-borer', crops: ['brinjal'], name: 'Brinjal shoot and fruit borer', kind: 'pest', urgency: 'week',
+    signs: ['s_shoot_droop', 'f_bore'],
+    why: 'A caterpillar bores into shoots and fruits. Fruits get holes and droppings, and shoots droop.',
+    actions: [...A, 'Cut and destroy drooping shoots and bored fruits every few days. This is the most important step.', 'Pheromone traps help to see when moths are active; ask your KVK.', 'Ask your KVK for a safe control schedule if damage continues.'],
+    avoid: ['Do not harvest and sell bored fruits.'],
+  },
+  {
+    id: 'tomato-leaf-curl', crops: ['tomato'], name: 'Leaf curl virus (spread by whitefly)', kind: 'disease', urgency: 'week',
+    signs: ['l_curl_up', 'l_whitefly'],
+    why: 'A virus carried by whiteflies. Infected plants stay short and give little fruit. Virus cannot be cured once the plant has it.',
+    actions: [...A, 'Remove and destroy infected plants early so the virus does not spread.', 'Control weeds and use yellow sticky traps to catch whiteflies.', 'Use healthy, virus-free seedlings and tolerant varieties next time; ask your KVK.'],
+    avoid: ['Do not leave infected plants lying near the field.'],
+  },
+  {
+    id: 'lentil-wilt', crops: ['lentil'], name: 'Wilt (soil-borne fungus)', kind: 'disease', urgency: 'week',
+    signs: ['w_patch_wilt', 'x_dry'],
+    why: 'A fungus in the soil blocks water in the plant. Patches of plants yellow, droop and dry.',
+    actions: [...A, 'Pull a wilted plant and cut the root: brown streaks inside point to wilt.', 'Rotate with a cereal crop for the next 2 to 3 years in that plot.', 'Use treated seed and wilt-tolerant varieties next season; ask your KVK.'],
+    avoid: ['Do not grow lentil in the same plot again next season.'],
+  },
+  {
+    id: 'nitrogen-low', crops: ['all'], name: 'Nitrogen shortage', kind: 'nutrient', urgency: 'week',
+    signs: ['l_pale_all', 'x_poor_soil'],
+    why: 'When nitrogen is short, older leaves turn evenly pale yellow-green first and the whole crop looks weak.',
+    actions: [...A, 'Check whether the yellowing is even across the whole field and older leaves are worst.', 'Apply fertiliser as per a soil test or your KVK recommendation, not by guess.', 'Check drainage as well: waterlogged roots cause the same colour.'],
+    avoid: ['Do not over-apply urea: it increases pests and disease.'],
+  },
+  {
+    id: 'waterlogging', crops: ['all'], name: 'Waterlogging stress', kind: 'stress', urgency: 'now',
+    signs: ['w_wet_yellow', 'x_after_flood', 'l_pale_all'],
+    why: 'Roots cannot breathe in standing water. Plants yellow, stop growing and become easy prey for disease.',
+    actions: ['Drain standing water as soon as it is safe to do so.', 'Do not walk or use heavy machinery on saturated soil.', 'After the soil dries a little, loosen the surface gently and check new root growth.', 'Report crop loss to the block agriculture office or insurer quickly; reporting windows are short.'],
+    avoid: ['Do not apply heavy fertiliser to waterlogged soil.'],
+  },
+]
